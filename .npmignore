@@ -1,0 +1,7 @@
+node_modules
+dist/**/*.test.*
+test
+tsconfig.json
+vitest.config.ts
+.github
+.releaserc.yml

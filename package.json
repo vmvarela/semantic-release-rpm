@@ -1,0 +1,58 @@
+{
+  "name": "@vmvarela/semantic-release-rpm",
+  "version": "0.0.0-development",
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "semantic-release plugin to dispatch RPM build events via GitHub repository dispatch",
+  "keywords": [
+    "semantic-release",
+    "rpm",
+    "github",
+    "dispatch",
+    "plugin"
+  ],
+  "homepage": "https://github.com/vmvarela/semantic-release-rpm#readme",
+  "bugs": "https://github.com/vmvarela/semantic-release-rpm/issues",
+  "license": "MIT",
+  "author": "Victor M. Varela <victor@vmvarela.com>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vmvarela/semantic-release-rpm.git"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@vmvarela/semantic-release-shared": "file:../semantic-release-shared"
+  },
+  "peerDependencies": {
+    "semantic-release": "^24.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vmvarela/tsconfig": "file:../tsconfig",
+    "semantic-release": "^24.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.1.0"
+  }
+}
